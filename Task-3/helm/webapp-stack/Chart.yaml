@@ -1,0 +1,6 @@
+apiVersion: v2
+name: webapp-stack
+description: Task-3 MySQL primary/replicas, read-write application routing, RBAC and NetworkPolicy
+type: application
+version: 0.1.0
+appVersion: "task3"

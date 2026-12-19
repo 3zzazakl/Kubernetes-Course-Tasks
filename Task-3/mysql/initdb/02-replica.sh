@@ -1,0 +1,16 @@
+#!/bin/bash
+set -e
+if [[ "${MYSQL_REPLICATION_ROLE:-primary}" != "replica" ]]; then
+  exit 0
+fi
+mysql_note "Configuring this MySQL server as a GTID replica"
+docker_process_sql <<EOSQL
+CHANGE REPLICATION SOURCE TO
+  SOURCE_HOST='${MYSQL_SOURCE_HOST}',
+  SOURCE_PORT=3306,
+  SOURCE_USER='${MYSQL_REPLICATION_USER}',
+  SOURCE_PASSWORD='${MYSQL_REPLICATION_PASSWORD}',
+  SOURCE_AUTO_POSITION=1,
+  GET_SOURCE_PUBLIC_KEY=1;
+START REPLICA;
+EOSQL

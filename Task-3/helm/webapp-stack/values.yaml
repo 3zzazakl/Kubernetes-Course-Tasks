@@ -1,0 +1,17 @@
+namespace: webapp-stack
+images:
+  mysql: localhost/webapp-mysql:task3
+  app: localhost/webapp-api:task3
+replicas:
+  mysqlRead: 2
+  app: 2
+database:
+  name: webapp
+  appUser: webapp
+  appPassword: webapp123
+  rootPassword: rootpass123
+  replicationUser: replicator
+  replicationPassword: replpass123
+app:
+  title: "hello in MLOPS MENA COMMUNITY"
+  environment: dev

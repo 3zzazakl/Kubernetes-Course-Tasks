@@ -1,0 +1,47 @@
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: mysql-task3-only-from-app
+  namespace: {{ .Values.namespace }}
+spec:
+  podSelector:
+    matchLabels:
+      app.kubernetes.io/part-of: webapp-task3
+      app.kubernetes.io/name: mysql-write
+  policyTypes:
+    - Ingress
+  ingress:
+    - from:
+        - podSelector:
+            matchLabels:
+              app.kubernetes.io/name: webapp-api-task3
+              app.kubernetes.io/part-of: webapp-task3
+        - podSelector:
+            matchLabels:
+              app.kubernetes.io/name: mysql-read
+              app.kubernetes.io/part-of: webapp-task3
+      ports:
+        - protocol: TCP
+          port: 3306
+---
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: mysql-read-task3-only-from-app
+  namespace: {{ .Values.namespace }}
+spec:
+  podSelector:
+    matchLabels:
+      app.kubernetes.io/part-of: webapp-task3
+      app.kubernetes.io/name: mysql-read
+  policyTypes:
+    - Ingress
+  ingress:
+    - from:
+        - podSelector:
+            matchLabels:
+              app.kubernetes.io/name: webapp-api-task3
+              app.kubernetes.io/part-of: webapp-task3
+      ports:
+        - protocol: TCP
+          port: 3306
