@@ -1,0 +1,27 @@
+namespace: webapp-stack
+replicaCount: 2
+image:
+  repository: localhost/webapp-api
+  tag: task5-v4
+  pullPolicy: IfNotPresent
+service:
+  name: webapp-api-task5
+  port: 80
+  targetPort: 8000
+database:
+  name: webapp
+  user: webapp
+  secretName: mysql-task3-secret
+  passwordKey: app-password
+  userKey: app-user
+  readHost: mysql-read
+  writeHost: mysql-write
+  port: "3306"
+pdb:
+  minAvailable: 1
+resources:
+  requests:
+    cpu: 50m
+    memory: 96Mi
+  limits:
+    memory: 256Mi

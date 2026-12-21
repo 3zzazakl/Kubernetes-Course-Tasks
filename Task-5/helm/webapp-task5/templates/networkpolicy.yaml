@@ -1,0 +1,30 @@
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: mysql-task5-only-from-app
+  namespace: {{ .Values.namespace }}
+  labels:
+    app.kubernetes.io/part-of: webapp-task5
+spec:
+  podSelector:
+    matchExpressions:
+      - key: app.kubernetes.io/name
+        operator: In
+        values:
+          - mysql-read
+          - mysql-write
+      - key: app.kubernetes.io/part-of
+        operator: In
+        values:
+          - webapp-task3
+  policyTypes:
+    - Ingress
+  ingress:
+    - from:
+        - podSelector:
+            matchLabels:
+              app.kubernetes.io/name: webapp-api-task5
+              app.kubernetes.io/part-of: webapp-task5
+      ports:
+        - protocol: TCP
+          port: 3306

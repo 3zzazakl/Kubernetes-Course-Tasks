@@ -1,0 +1,13 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: webapp-task5-config
+  namespace: {{ .Values.namespace }}
+data:
+  APP_VERSION: task5-v4
+  APP_TITLE: "WebApp Task 5"
+  APP_ENV: dev
+  MYSQL_READ_HOST: {{ .Values.database.readHost | quote }}
+  MYSQL_WRITE_HOST: {{ .Values.database.writeHost | quote }}
+  MYSQL_PORT: {{ .Values.database.port | quote }}
+  MYSQL_DATABASE: {{ .Values.database.name | quote }}
